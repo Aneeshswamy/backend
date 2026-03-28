@@ -1,0 +1,40 @@
+# Render Blueprint (this repo is backend-only). New → Blueprint → select render.yaml
+# https://render.com/docs/infrastructure-as-code
+
+databases:
+  - name: skillswap-db
+    databaseName: skillswap
+    user: skillswap
+
+services:
+  - type: web
+    name: skillswap-backend
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render,prod
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: DB_HOST
+        fromDatabase:
+          name: skillswap-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: skillswap-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: skillswap-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: skillswap-db
+          property: password
+      - key: DB_DATABASE
+        fromDatabase:
+          name: skillswap-db
+          property: database
