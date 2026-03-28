@@ -1,0 +1,11 @@
+# Activated with SPRING_PROFILES_ACTIVE=prod (e.g. Docker production)
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.skillswap: INFO
